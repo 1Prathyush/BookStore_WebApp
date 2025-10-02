@@ -6,7 +6,7 @@
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
       <!-- Email Field -->
       <div class="form-group">
-        <label for="userName">user Name</label>
+        <label for="userName">User Name</label>
         <input
           type="text"
           id="userName"
@@ -15,7 +15,7 @@
           [class.invalid]="userName?.invalid && userName?.touched"
         />
         <div class="error-message" *ngIf="userName?.invalid && userName?.touched">
-          <span *ngIf="userName?.errors?.['required']">userName is required</span>
+          <span *ngIf="userName?.errors?.['required']">User Name is required</span>
         </div>
       </div>
 
@@ -38,14 +38,13 @@
       </div>
 
       <!-- Error Message -->
-      <div class="alert alert-danger" *ngIf="errorMessage">
+      <div class="alert alert-danger" *ngIf="errorMessage().length > 0">
         {{ errorMessage() }}
       </div>
 
       <!-- Submit Button -->
       <button type="submit" class="btn btn-primary" [disabled]="isLoading()">
         <span *ngIf="!isLoading()">Login</span>
-        <span *ngIf="!isLoading()">Loading...</span>
       </button>
     </form>
   </div>

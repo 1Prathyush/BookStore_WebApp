@@ -11,20 +11,15 @@
 
     <div class="books-grid">
       <div class="book-card" *ngFor="let book of books()?.response ?? []">
-        <div class="book-image">
-          <div class="imageDiv">
-            <span>{{ 0 }}</span>
-            <div class="counter-overlay">
-              <button (click)="decrement(book)">-</button>
-
-              <button (click)="increment(book)">+</button>
-            </div>
+        <div (click)="openAddToCartModal(book)">
+          <div class="book-image">
+            <div class="imageDiv"></div>
           </div>
-        </div>
-        <div class="book-info">
-          <h3>{{ book.name }}</h3>
-          <p>{{ book.author }}</p>
-          <span>{{ book.price | currency }}</span>
+          <div class="book-info">
+            <h3>{{ book.name }}</h3>
+            <p>{{ book.author }}</p>
+            <span>{{ book.price | currency : 'INR' : 'symbol' }}</span>
+          </div>
         </div>
       </div>
     </div>
@@ -35,4 +30,57 @@
       <button (click)="nextPage()" [disabled]="disableNext()">Next</button>
     </div>
   </main>
+</div>
+
+<div class="modal" *ngIf="showCartModal">
+  <div class="modal-content">
+    <!-- Header -->
+    <h3 class="modal-title">{{ selectedBook?.name }}</h3>
+
+    <!-- Book Details -->
+    <div class="book-details">
+      <div class="detail-row">
+        <span class="label">Author:</span>
+        <span class="value">{{ selectedBook?.author }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Genre:</span>
+        <span class="value">{{ selectedBook?.genre }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Language:</span>
+        <span class="value">{{ selectedBook?.language }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Publisher:</span>
+        <span class="value">{{ selectedBook?.publisher }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Published Date:</span>
+        <span class="value">{{ selectedBook?.publishedDate | date : 'mediumDate' }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Price:</span>
+        <span class="value">{{ selectedBook?.price | currency : 'INR' : 'symbol' }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Stock Quantity:</span>
+        <span class="value">{{ selectedBook?.stockQuantity }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Rating:</span>
+        <span class="value">{{ selectedBook?.rating }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Description:</span>
+        <span class="value">{{ selectedBook?.description }}</span>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="modal-actions">
+      <button class="confirm-btn" (click)="confirmAddToCart()">Add to Cart</button>
+      <button class="cancel-btn" (click)="cancelAddToCart()">Cancel</button>
+    </div>
+  </div>
 </div>

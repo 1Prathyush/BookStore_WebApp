@@ -1,1 +1,56 @@
-<p>book works!</p>
+<div class="app-container">
+  <app-sidebar></app-sidebar>
+
+  <main class="content">
+    <div *ngIf="book() as b; else loading" class="book-details-container">
+      <!-- Header -->
+      <h2 class="book-title">{{ b.name }}</h2>
+
+      <!-- Main Book Info -->
+      <div class="book-info">
+        <div class="info-row">
+          <span class="label">Author:</span>
+          <span class="value">{{ b.author ?? 'N/A' }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Genre:</span>
+          <span class="value">{{ b.genre ?? 'N/A' }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Publisher:</span>
+          <span class="value">{{ b.publisher ?? 'N/A' }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Published Date:</span>
+          <span class="value">{{ b.publishedDate | date : 'mediumDate' }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Language:</span>
+          <span class="value">{{ b.language ?? 'N/A' }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Price:</span>
+          <span class="value">{{ b.price | currency : 'INR' : 'symbol' }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Stock Quantity:</span>
+          <span class="value">{{ b.stockQuantity }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Rating:</span>
+          <span class="value">{{ b.rating ?? 'N/A' }}</span>
+        </div>
+        <div class="info-row description">
+          <span class="label">Description:</span>
+          <span class="value">{{ b.description ?? 'No description available.' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading / Not Found -->
+    <ng-template #loading>
+      <p *ngIf="!book()">Loading book details...</p>
+      <p *ngIf="book() === null">Book not found.</p>
+    </ng-template>
+  </main>
+</div>

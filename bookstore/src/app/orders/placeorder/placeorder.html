@@ -1,2 +1,77 @@
-<app-sidebar></app-sidebar>
-<p>placeorder works!</p>
+<div class="app-container">
+  <app-sidebar></app-sidebar>
+
+  <main class="content">
+    <h2>Place Order</h2>
+    <div class="placeOrder-wrapper">
+      <!-- Cart Table -->
+      <div class="cart-table" *ngIf="cartItems().length > 0">
+        <div class="cart-row cart-header">
+          <div class="col col-name">Book Name</div>
+          <div class="col col-quantity">Quantity</div>
+          <div class="col col-unit">Unit Price</div>
+          <div class="col col-total">Total</div>
+        </div>
+
+        <div class="cart-row" *ngFor="let item of cartItems()">
+          <div class="col col-name">{{ item.bookName }}</div>
+          <div class="col col-quantity">{{ item.quantity }}</div>
+          <div class="col col-unit">{{ item.unitPrice | currency : 'INR' : 'symbol' }}</div>
+          <div class="col col-total">{{ item.totalPrice | currency : 'INR' : 'symbol' }}</div>
+        </div>
+
+        <div class="cart-footer">
+          <div class="total-label">Total Amount:</div>
+          <div class="total-amount">{{ totalAmount() | currency : 'INR' : 'symbol' }}</div>
+        </div>
+      </div>
+
+      <!-- Order Form -->
+      <form [formGroup]="PlaceOrderForm" (ngSubmit)="continueOrder()" class="order-form">
+        <div class="form-row">
+          <div class="form-group">
+            <!-- <label for="custName">Name</label> -->
+            <input type="text" id="custName" formControlName="custName" placeholder="Name" />
+            <div class="error-message" *ngIf="f['custName'].touched && f['custName'].invalid">
+              Name is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <!-- <label for="custEmail">Email</label> -->
+            <input type="email" id="custEmail" formControlName="custEmail" placeholder="Email" />
+            <div class="error-message" *ngIf="f['custEmail'].touched && f['custEmail'].invalid">
+              <span *ngIf="f['custEmail'].errors?.['required']">Email is required</span>
+              <span *ngIf="f['custEmail'].errors?.['email']">Invalid email</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <!-- <label for="custPhone">Phone</label> -->
+            <input type="text" id="custPhone" formControlName="custPhone" placeholder="Phone" />
+            <div class="error-message" *ngIf="f['custPhone'].touched && f['custPhone'].invalid">
+              <span *ngIf="f['custPhone'].errors?.['required']">Phone is required</span>
+              <span *ngIf="f['custPhone'].errors?.['pattern']">Must be 10 digits</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group full-width">
+            <!-- <label for="custAddress">Address</label> -->
+            <textarea
+              id="custAddress"
+              formControlName="custAddress"
+              placeholder="Address"
+            ></textarea>
+            <div class="error-message" *ngIf="f['custAddress'].touched && f['custAddress'].invalid">
+              Address is required
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Continue</button>
+      </form>
+    </div>
+  </main>
+</div>

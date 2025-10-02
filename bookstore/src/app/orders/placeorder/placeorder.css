@@ -1,0 +1,209 @@
+/* Container */
+.placeorder-container {
+  display: flex;
+  gap: 20px;
+}
+
+main.content {
+  flex: 1;
+  padding: 30px;
+  max-width: 1200px;
+}
+
+/* Heading */
+h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Cart Table */
+.cart-table {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.cart-row {
+  display: flex;
+  padding: 12px 15px;
+  border-bottom: 1px solid #eee;
+  align-items: center;
+}
+
+.cart-header {
+  background-color: #f5f5f5;
+  font-weight: 600;
+}
+
+.col {
+  flex-shrink: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.col-name {
+  flex: 3;
+  text-align: left;
+}
+
+.col-quantity,
+.col-unit,
+.col-total {
+  flex: 1;
+  text-align: right;
+}
+
+/* Footer / Total */
+.cart-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 15px;
+  font-weight: 600;
+  background-color: #fafafa;
+}
+
+.total-label {
+  margin-right: 15px;
+}
+
+.total-amount {
+  min-width: 100px;
+  text-align: right;
+}
+
+/* Customer Form */
+.customer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.customer-form input {
+  padding: 10px 15px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  width: 100%;
+  max-width: 400px;
+}
+
+.customer-form input:focus {
+  border-color: #89bfab;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+
+/* Continue Button */
+button {
+  padding: 12px 25px;
+  background-color: #c6d4bb;
+  padding: 12px 25px;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  align-self: flex-end;
+}
+
+button:hover {
+  background-color: #89bfab;
+}
+
+.order-form {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.full-width {
+  flex: 1 1 100%;
+}
+
+input,
+textarea {
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.error-message {
+  color: red;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  align-self: flex-start;
+}
+
+.placeOrder-wrapper {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e0e0e0;
+
+  /* Updated width constraints to match My Orders cards */
+  width: calc(100% - 60px); /* Full width minus margins */
+  max-width: none; /* Remove the max-width restriction */
+  margin: 30px; /* Keep consistent margins */
+}
+
+.placeOrder-wrapper h2 {
+  margin-bottom: 25px;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cart-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .col {
+    text-align: left !important;
+    flex: 1;
+  }
+
+  .cart-footer {
+    justify-content: flex-start;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .total-label {
+    margin-bottom: 5px;
+  }
+
+  .placeOrder-wrapper {
+    width: calc(100% - 40px);
+    margin: 20px;
+    padding: 20px;
+  }
+}

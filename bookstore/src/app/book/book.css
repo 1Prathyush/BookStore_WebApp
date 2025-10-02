@@ -1,0 +1,67 @@
+.content {
+  padding: 20px;
+  background-color: #f6fafb;
+  min-height: 100vh;
+}
+
+.book-details-container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.book-title {
+  text-align: center;
+  color: #268bd2;
+  margin-bottom: 20px;
+}
+
+.book-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.info-row.description {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.label {
+  font-weight: 600;
+  color: #586e75;
+}
+
+.value {
+  color: #073642;
+}
+
+.book-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.book-actions button {
+  padding: 10px 30px;
+  border: none;
+  border-radius: 6px;
+  background-color: #88bfab;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.book-actions button:hover {
+  background-color: #6da591;
+}

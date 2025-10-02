@@ -1,40 +1,79 @@
 .sidebar {
-  width: 200px;
+  width: 220px;
   background-color: #faf2de;
   height: 100vh;
-  padding: 10px;
-  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 10px;
+  box-sizing: border-box; /* include padding in height */
 }
 
-ul {
+.sidebar-header {
+  margin-bottom: 30px;
+}
+
+.app-name {
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  margin: 0;
+}
+
+.menu-list {
   list-style: none;
   padding: 0;
   margin: 0;
+  overflow: hidden; /* prevent scroll */
 }
 
 .menu-item {
   cursor: pointer;
-  padding: 5px 10px;
+  padding: 10px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-}
-
-.menu-item a {
-  text-decoration: none;
-  color: black;
-  flex: 1;
-}
-
-.menu-item a.active {
-  font-weight: bold;
-  color: blue;
+  gap: 10px;
+  border-radius: 5px;
 }
 
 .menu-item:hover {
   background-color: #e2e6ea;
 }
 
+.menu-link {
+  text-decoration: none;
+  color: #333;
+  flex: 1;
+}
+
+.menu-link.active {
+  font-weight: bold;
+  color: #2a6f8f;
+}
+
+.menu-icon {
+  width: 20px;
+}
+
 .submenu {
-  padding-left: 15px;
+  padding-left: 25px;
+  margin-top: 5px;
+}
+
+.submenu-arrow {
+  margin-left: auto;
+}
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 10px 0;
+  color: #333;
+  font-weight: 500;
+}
+
+.sidebar-footer:hover {
+  color: #2a6f8f;
 }
