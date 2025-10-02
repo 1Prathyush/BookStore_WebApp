@@ -1,0 +1,38 @@
+<div class="app-container">
+  <app-sidebar></app-sidebar>
+
+  <main class="content">
+    <div class="search-bar">
+      <input type="text" placeholder="Search by book name" [(ngModel)]="searchTerm" />
+      <input type="text" placeholder="Author" [(ngModel)]="authorTerm" />
+      <input type="text" placeholder="Genre" [(ngModel)]="genreTerm" />
+      <button (click)="search()">Search</button>
+    </div>
+
+    <div class="books-grid">
+      <div class="book-card" *ngFor="let book of books()?.response ?? []">
+        <div class="book-image">
+          <div class="imageDiv">
+            <span>{{ 0 }}</span>
+            <div class="counter-overlay">
+              <button (click)="decrement(book)">-</button>
+
+              <button (click)="increment(book)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="book-info">
+          <h3>{{ book.name }}</h3>
+          <p>{{ book.author }}</p>
+          <span>{{ book.price | currency }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pagination">
+      <button (click)="prevPage()" [disabled]="page === 1">Previous</button>
+      <span>Page {{ page }}</span>
+      <button (click)="nextPage()" [disabled]="disableNext()">Next</button>
+    </div>
+  </main>
+</div>
