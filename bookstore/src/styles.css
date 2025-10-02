@@ -1,0 +1,52 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: #242424;
+  /* background-color: #fdf6e3; */
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh; /* full viewport */
+  overflow: hidden; /* prevent body scroll */
+  background-color: #eeefee;
+  font-family: 'Noto Serif JP', serif;
+  color: #3e3e3e;
+}
+
+/* Container flex layout */
+.app-container {
+  display: flex;
+  height: 100vh; /* full viewport */
+}
+
+/* Sidebar fixed width, full height */
+app-sidebar {
+  flex: 0 0 200px;
+  height: 100%;
+  overflow-y: auto; /* scroll inside sidebar if needed */
+}
+
+/* Main content takes remaining space, scrollable */
+.content {
+  flex: 1;
+  padding: 20px;
+  height: 100%;
+  overflow-y: auto; /* scroll inside content if content is long */
+}
