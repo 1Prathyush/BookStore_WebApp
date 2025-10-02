@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { LoginApiResponse, LoginRequest } from '../../models/security/auth.models';
 import { jwtDecode } from 'jwt-decode';
+import { Router } from '@angular/router';
 
 interface JwtPayload {
   exp: number;
@@ -13,12 +14,11 @@ interface JwtPayload {
 })
 export class Auth {
   private apiUrl = '/userApi/user/security';
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private router: Router) {}
 
   login(credentials: LoginRequest): Observable<LoginApiResponse> {
     return this.http.post<LoginApiResponse>(`${this.apiUrl}/login`, credentials).pipe(
       tap((result: LoginApiResponse) => {
-        console.log(result);
         if (result.isError || result.errors?.length) {
           return;
         }
@@ -36,6 +36,7 @@ export class Auth {
   logout(): void {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
+    this.router.navigate(['/login']);
   }
 
   getToken(): string | null {

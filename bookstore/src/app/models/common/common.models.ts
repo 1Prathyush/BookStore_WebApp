@@ -9,7 +9,7 @@ export interface PagedResult<T> extends Result<T> {
 }
 
 export interface CommonIdRequest {
-  id: number;
+  id: number | null;
 }
 
 export interface CommonStringIdRequest {

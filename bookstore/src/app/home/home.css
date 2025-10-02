@@ -257,6 +257,90 @@
   text-align: center;
 }
 
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #f6fafb; /* updated background */
+  padding: 25px;
+  border-radius: 12px;
+  width: 500px; /* increased width */
+  max-height: 80%;
+  overflow-y: auto;
+  text-align: left;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.modal-title {
+  margin-bottom: 20px;
+  text-align: center;
+  color: #268bd2;
+}
+
+.book-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 5px;
+}
+
+.label {
+  font-weight: 600;
+  color: #586e75;
+}
+
+.value {
+  color: #073642;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 25px;
+}
+
+.confirm-btn {
+  background: #88bfab;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 25px;
+  cursor: pointer;
+}
+
+.confirm-btn:hover {
+  background: #6da591;
+}
+
+.cancel-btn {
+  background: #e0e0e0;
+  color: #333;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 25px;
+  cursor: pointer;
+}
+
+.cancel-btn:hover {
+  background: #c7c7c7;
+}
+
 /* Responsive Design */
 @media (max-width: 1400px) {
   .books-grid {

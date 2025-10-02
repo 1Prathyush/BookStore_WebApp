@@ -28,4 +28,31 @@ export const routes: Routes = [
     },
     canActivate: [authGuard],
   },
+  {
+    path: 'checkout',
+    pathMatch: 'full',
+    loadComponent: async () => {
+      const m = await import('./cart/cart');
+      return m.Cart;
+    },
+    canActivate: [authGuard],
+  },
+  {
+    path: 'placeorder/:id',
+    pathMatch: 'full',
+    loadComponent: async () => {
+      const m = await import('./orders/placeorder/placeorder');
+      return m.Placeorder;
+    },
+    canActivate: [authGuard],
+  },
+  {
+    path: 'book/:id',
+    pathMatch: 'full',
+    loadComponent: async () => {
+      const m = await import('./book/book');
+      return m.Book;
+    },
+    canActivate: [authGuard],
+  },
 ];

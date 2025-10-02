@@ -2,6 +2,80 @@
   <app-sidebar></app-sidebar>
 
   <main class="content">
-    <p>My Orders works!</p>
+    <h2>My Orders</h2>
+
+    <!-- Loading -->
+    <div *ngIf="loading()" class="loading">Loading orders...</div>
+
+    <!-- Error Message -->
+    <div *ngIf="errorMessage()" class="error">{{ errorMessage() }}</div>
+
+    <!-- No Orders -->
+    <div *ngIf="(!loading() && !orders()?.response) || orders()?.response?.length === 0">
+      <p>No orders found.</p>
+    </div>
+
+    <!-- Orders List -->
+    <div class="orders-list" *ngIf="!loading()">
+      <div class="order-card" *ngFor="let order of orders()?.response">
+        <div class="order-header">
+          <div><strong>Order ID:</strong> {{ order.orderId ?? order.checkOutId }}</div>
+          <div><strong>Name:</strong> {{ order.custName ?? 'N/A' }}</div>
+          <div><strong>Email:</strong> {{ order.custEmail ?? 'N/A' }}</div>
+          <div><strong>Phone:</strong> {{ order.custPhone ?? 'N/A' }}</div>
+          <div><strong>Address:</strong> {{ order.custAddress ?? 'N/A' }}</div>
+          <div>
+            <strong>Total Amount:</strong>
+            {{ order.totalAmount ?? 0 | currency : 'INR' : 'symbol' }}
+          </div>
+        </div>
+
+        <div class="order-footer">
+          <button (click)="viewOrderDetails(order.orderId ?? order.checkOutId)" class="details-btn">
+            View Details
+          </button>
+        </div>
+      </div>
+    </div>
   </main>
+</div>
+
+<!-- Existing My Orders content above -->
+
+<!-- Modal -->
+<div class="modal-backdrop" *ngIf="showModal()">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h5>Order Details - ID: {{ selectedOrder()?.orderId ?? selectedOrder()?.checkOutId }}</h5>
+      <button (click)="closeModal()" class="close-btn">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <div *ngIf="selectedOrder()?.items?.length === 0">No items in this order.</div>
+
+      <div class="order-items">
+        <div class="item-header">
+          <div class="col col-name">Book Name</div>
+          <div class="col col-quantity">Quantity</div>
+          <div class="col col-unit">Unit Price</div>
+          <div class="col col-total">Total Price</div>
+        </div>
+
+        <div class="item-row" *ngFor="let item of selectedOrder()?.items">
+          <div class="col col-name">
+            <a [routerLink]="['/book', item.bookId]" class="book-link">
+              {{ item.bookName ?? 'N/A' }}
+            </a>
+          </div>
+          <div class="col col-quantity">{{ item.quantity ?? 0 }}</div>
+          <div class="col col-unit">{{ item.unitPrice ?? 0 | currency : 'INR' : 'symbol' }}</div>
+          <div class="col col-total">{{ item.totalPrice ?? 0 | currency : 'INR' : 'symbol' }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button (click)="closeModal()" class="close-btn">Close</button>
+    </div>
+  </div>
 </div>
