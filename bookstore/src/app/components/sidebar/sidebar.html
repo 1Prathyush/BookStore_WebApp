@@ -1,0 +1,32 @@
+<nav class="sidebar">
+  <div>
+    <P>Book Store</P>
+  </div>
+
+  <ul>
+    <li *ngFor="let item of menuItems">
+      <div class="menu-item" (click)="item.subItems ? toggleSubmenu(item) : null">
+        <span *ngIf="item.icon">{{ item.icon }}</span>
+
+        <!-- Route links -->
+        <a *ngIf="item.route" [routerLink]="item.route" routerLinkActive="active">{{
+          item.label
+        }}</a>
+        <span *ngIf="!item.route">{{ item.label }}</span>
+
+        <span *ngIf="item.subItems">
+          {{ item.expanded ? '▼' : '▶' }}
+        </span>
+      </div>
+
+      <!-- Submenu -->
+      <ul *ngIf="item.subItems && item.expanded" class="submenu">
+        <li *ngFor="let sub of item.subItems">
+          <a [routerLink]="sub.route" routerLinkActive="active"
+            >{{ sub.icon ? sub.icon + ' ' : '' }}{{ sub.label }}</a
+          >
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>

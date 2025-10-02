@@ -1,0 +1,29 @@
+{
+  "/userApi": {
+    "target": "https://localhost:5005",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug",
+    "pathRewrite": {
+      "^/userApi": "/api"
+    }
+  },
+  "/bookApi": {
+    "target": "https://localhost:5012",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug",
+    "pathRewrite": {
+      "^/bookApi": "/api"
+    }
+  },
+  "/orderApi": {
+    "target": "https://localhost:5008",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug",
+    "pathRewrite": {
+      "^/orderApi": "/api"
+    }
+  }
+}
