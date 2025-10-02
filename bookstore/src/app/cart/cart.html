@@ -1,0 +1,37 @@
+<div class="app-container">
+  <app-sidebar></app-sidebar>
+
+  <main class="content">
+    <h2>My Cart</h2>
+
+    <div *ngIf="cartItems().length === 0">
+      <p>Your cart is empty.</p>
+    </div>
+
+    <div class="cart-table" *ngIf="cartItems().length > 0">
+      <!-- Header -->
+      <div class="cart-row cart-header">
+        <div class="col col-name">Book Name</div>
+        <div class="col col-quantity">Quantity</div>
+        <div class="col col-unit">Unit Price</div>
+        <div class="col col-total">Total Price</div>
+      </div>
+
+      <!-- Rows -->
+      <div class="cart-row" *ngFor="let item of cartItems()">
+        <div class="col col-name">{{ item.bookName }}</div>
+        <div class="col col-quantity">{{ item.quantity }}</div>
+        <div class="col col-unit">{{ item.unitPrice | currency : 'INR' : 'symbol' }}</div>
+        <div class="col col-total">{{ item.totalPrice | currency : 'INR' : 'symbol' }}</div>
+      </div>
+
+      <!-- Footer -->
+      <div class="cart-footer">
+        <div class="total-label">Total Amount:</div>
+        <div class="total-amount">{{ totalAmount() | currency : 'INR' : 'symbol' }}</div>
+      </div>
+
+      <button (click)="placeOrder()" class="place-order-btn">Place Order</button>
+    </div>
+  </main>
+</div>

@@ -1,20 +1,20 @@
 <nav class="sidebar">
-  <div>
-    <P>Book Store</P>
+  <div class="sidebar-header">
+    <p class="app-name">Book Store</p>
   </div>
 
-  <ul>
+  <ul class="menu-list">
     <li *ngFor="let item of menuItems">
       <div class="menu-item" (click)="item.subItems ? toggleSubmenu(item) : null">
-        <span *ngIf="item.icon">{{ item.icon }}</span>
+        <fa-icon *ngIf="item.icon" [icon]="item.icon" class="menu-icon"></fa-icon>
 
         <!-- Route links -->
-        <a *ngIf="item.route" [routerLink]="item.route" routerLinkActive="active">{{
-          item.label
-        }}</a>
-        <span *ngIf="!item.route">{{ item.label }}</span>
+        <a *ngIf="item.route" [routerLink]="item.route" routerLinkActive="active" class="menu-link">
+          {{ item.label }}
+        </a>
+        <span *ngIf="!item.route" class="menu-link">{{ item.label }}</span>
 
-        <span *ngIf="item.subItems">
+        <span *ngIf="item.subItems" class="submenu-arrow">
           {{ item.expanded ? '▼' : '▶' }}
         </span>
       </div>
@@ -22,11 +22,18 @@
       <!-- Submenu -->
       <ul *ngIf="item.subItems && item.expanded" class="submenu">
         <li *ngFor="let sub of item.subItems">
-          <a [routerLink]="sub.route" routerLinkActive="active"
-            >{{ sub.icon ? sub.icon + ' ' : '' }}{{ sub.label }}</a
-          >
+          <fa-icon *ngIf="sub.icon" [icon]="sub.icon" class="menu-icon"></fa-icon>
+          <a [routerLink]="sub.route" routerLinkActive="active" class="menu-link">{{
+            sub.label
+          }}</a>
         </li>
       </ul>
     </li>
   </ul>
+
+  <!-- Logout -->
+  <div class="sidebar-footer" (click)="LogOut()">
+    <fa-icon [icon]="faSignOut" class="menu-icon"></fa-icon>
+    <span class="logout-text">Logout</span>
+  </div>
 </nav>

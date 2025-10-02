@@ -36,11 +36,19 @@ body {
   height: 100vh; /* full viewport */
 }
 
-/* Sidebar fixed width, full height */
 app-sidebar {
-  flex: 0 0 200px;
+  flex: 0 0 220px; /* adjust width if needed */
   height: 100%;
-  overflow-y: auto; /* scroll inside sidebar if needed */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* push footer to bottom */
+  overflow: hidden; /* remove default scroll */
+}
+
+/* Scroll only for menu items if they overflow */
+app-sidebar .menu-list {
+  overflow-y: auto;
+  flex: 1; /* take remaining height between header and footer */
 }
 
 /* Main content takes remaining space, scrollable */
@@ -49,4 +57,35 @@ app-sidebar {
   padding: 20px;
   height: 100%;
   overflow-y: auto; /* scroll inside content if content is long */
+}
+
+input,
+textarea,
+select {
+  background-color: #fffffe; /* soft off-white background */
+  border: 1px solid #ccc; /* light border */
+  border-radius: 5px; /* rounded corners */
+  padding: 8px 10px; /* spacing inside */
+  font-family: inherit; /* match app font */
+  font-size: 14px;
+  color: #333; /* text color */
+  outline: none; /* remove default focus outline */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Focus state */
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #88bfab; /* highlight color on focus */
+  box-shadow: 0 0 5px rgba(136, 191, 171, 0.5); /* subtle glow */
+}
+
+/* Disabled state */
+input:disabled,
+textarea:disabled,
+select:disabled {
+  background-color: #eee;
+  color: #999;
+  cursor: not-allowed;
 }
